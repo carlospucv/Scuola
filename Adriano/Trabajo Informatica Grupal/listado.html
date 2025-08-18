@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Listado</h1>
+        <p>Herramienta para anotar temas de estudio y marcarlos al completarlos.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>   
+        </ul>
+    </nav>
+
+  <section>
+    <div style="max-width: 600px; margin: 40px auto; text-align: center;">
+        <h2>Listado de Estudio</h2>
+
+        <!-- Campo para agregar nuevo ítem -->
+        <div style="margin-bottom: 20px;">
+            <input type="text" id="nuevoItem" placeholder="Escribe un tema o tarea" style="padding: 10px; width: 70%;">
+            <button onclick="agregarItem()">Agregar</button>
+        </div>
+
+        <!-- Lista -->
+        <ul id="listaEstudio" style="list-style: none; padding: 0;"></ul>
+
+        <!-- Botones -->
+        <div style="margin-top: 20px;">
+            <button onclick="guardarLista()">Guardar</button>
+            <button onclick="borrarLista()">Borrar Todo</button>
+            <a href="avances.html">
+              <button style="margin-top: 10px;">Avances</button>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+    <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+        <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+
+
+<script>
+    window.onload = function () {
+        const datosGuardados = localStorage.getItem("listaEstudioDatos");
+        if (datosGuardados) {
+            const items = JSON.parse(datosGuardados);
+            items.forEach(item => crearItemDesdeDatos(item));
+        }
+    };
+
+    function agregarItem() {
+        const texto = document.getElementById("nuevoItem").value.trim();
+        if (texto === "") return;
+
+        const item = {
+            texto: texto,
+            reforzar: "",
+            completado: false
+        };
+
+        crearItemDesdeDatos(item);
+        guardarLista();
+
+        document.getElementById("nuevoItem").value = "";
+    }
+
+    function crearItemDesdeDatos(item) {
+        const li = document.createElement("li");
+        li.style.marginBottom = "10px";
+        li.style.display = "flex";
+        li.style.alignItems = "center";
+        li.style.justifyContent = "space-between";
+
+        const leftSide = document.createElement("div");
+        leftSide.style.display = "flex";
+        leftSide.style.alignItems = "center";
+        leftSide.style.flex = "1";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.completado;
+        checkbox.style.marginRight = "10px";
+        checkbox.addEventListener("change", guardarLista);
+
+        const span = document.createElement("span");
+        span.textContent = item.texto;
+        span.style.marginRight = "10px";
+
+        const inputMejorar = document.createElement("input");
+        inputMejorar.type = "text";
+        inputMejorar.placeholder = "¿Qué reforzar?";
+        inputMejorar.value = item.reforzar;
+        inputMejorar.style.flex = "1";
+        inputMejorar.style.padding = "5px";
+        inputMejorar.style.marginLeft = "10px";
+        inputMejorar.addEventListener("input", guardarLista);
+
+        leftSide.appendChild(checkbox);
+        leftSide.appendChild(span);
+        leftSide.appendChild(inputMejorar);
+
+        const eliminarBtn = document.createElement("button");
+        eliminarBtn.textContent = "Eliminar";
+        eliminarBtn.style.marginLeft = "15px";
+        eliminarBtn.style.padding = "5px 10px";
+        eliminarBtn.style.fontSize = "12px";
+        eliminarBtn.style.backgroundColor = "#e53935";
+        eliminarBtn.style.color = "white";
+        eliminarBtn.style.border = "none";
+        eliminarBtn.style.borderRadius = "6px";
+        eliminarBtn.style.cursor = "pointer";
+        eliminarBtn.addEventListener("click", function () {
+            li.remove();
+            guardarLista();
+        });
+
+        li.appendChild(leftSide);
+        li.appendChild(eliminarBtn);
+
+        document.getElementById("listaEstudio").appendChild(li);
+    }
+
+    function guardarLista() {
+        const lista = [];
+        const liItems = document.querySelectorAll("#listaEstudio li");
+
+        liItems.forEach(li => {
+            const checkbox = li.querySelector("input[type='checkbox']");
+            const texto = li.querySelector("span").textContent;
+            const reforzar = li.querySelector("input[type='text']").value;
+
+            lista.push({
+                texto: texto,
+                reforzar: reforzar,
+                completado: checkbox.checked
+            });
+        });
+
+        localStorage.setItem("listaEstudioDatos", JSON.stringify(lista));
+    }
+
+    function borrarLista() {
+        localStorage.removeItem("listaEstudioDatos");
+        document.getElementById("listaEstudio").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
+

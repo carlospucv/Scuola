@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Pomodoro</h1>
+        <p>Técnica de estudio basada en ciclos cortos de concentración y descanso.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>   
+        </ul>
+    </nav>
+
+    <section>
+          
+  <h2 style="text-align: center; margin-top: 40px;">Temporizador estudio</h2>
+<div style="display: flex; flex-direction: column; align-items: center; margin: 20px auto;">
+    <div id="timer1" style="font-size: 48px; margin-bottom: 20px;">25:00</div>
+    <div style="display: flex; gap: 10px;">
+        <button onclick="startTimer(1, 1500)">Iniciar</button>
+        <button onclick="pauseTimer(1)">Pausar</button>
+        <button onclick="resetTimer(1, 1500)">Reiniciar</button>
+    </div>
+</div>
+
+<h2 style="text-align: center; margin-top: 40px;">Temporizador descanso</h2>
+<div style="display: flex; flex-direction: column; align-items: center; margin: 20px auto;">
+    <div id="timer2" style="font-size: 48px; margin-bottom: 20px;">05:00</div>
+    <div style="display: flex; gap: 10px;">
+        <button onclick="startTimer(2, 300)">Iniciar</button>
+        <button onclick="pauseTimer(2)">Pausar</button>
+        <button onclick="resetTimer(2, 300)">Reiniciar</button>
+    </div>
+</div>
+
+<h2 style="text-align: center; margin-top: 40px;">Prueba</h2>
+<div style="display: flex; flex-direction: column; align-items: center; margin: 20px auto;">
+    <div id="timer3" style="font-size: 48px; margin-bottom: 20px;">00:03</div>
+    <div style="display: flex; gap: 10px;">
+        <button onclick="startTimer(3, 3)">Iniciar</button>
+        <button onclick="pauseTimer(3)">Pausar</button>
+        <button onclick="resetTimer(3, 3)">Reiniciar</button>
+    </div>
+</div>
+
+
+<audio id="alarmSound" src=Audios\SonioAlarma.mp3 preload="auto"></audio>
+
+<script>
+    let timers = {
+        1: { total: 1500, current: 1500, interval: null, running: false },
+        2: { total: 300, current: 300, interval: null, running: false },
+        3: { total: 3, current: 3, interval: null, running: false }
+    };
+
+    function updateDisplay(id) {
+        const minutes = Math.floor(timers[id].current / 60).toString().padStart(2, '0');
+        const seconds = (timers[id].current % 60).toString().padStart(2, '0');
+        document.getElementById(`timer${id}`).textContent = `${minutes}:${seconds}`;
+    }
+
+    function startTimer(id, seconds) {
+        if (!timers[id].running) {
+            timers[id].running = true;
+            timers[id].interval = setInterval(() => {
+                if (timers[id].current > 0) {
+                    timers[id].current--;
+                    updateDisplay(id);
+                } else {
+                    clearInterval(timers[id].interval);
+                    timers[id].running = false;
+                    document.getElementById('alarmSound').play();
+                    alert("¡Tiempo terminado!");
+                }
+            }, 1000);
+        }
+    }
+
+    function pauseTimer(id) {
+        clearInterval(timers[id].interval);
+        timers[id].running = false;
+    }
+
+    function resetTimer(id, seconds) {
+        clearInterval(timers[id].interval);
+        timers[id].current = seconds;
+        timers[id].running = false;
+        updateDisplay(id);
+    }
+
+ 
+    updateDisplay(1);
+    updateDisplay(2);
+    updateDisplay(3);
+</script>
+
+
+  
+    </section>
+
+    <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+        <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+</body>
+</html>

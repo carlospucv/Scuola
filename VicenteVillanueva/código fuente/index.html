@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskEase</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="logo">TaskEase</div>
+        <nav class="nav-items">
+        <a href="index.html">Inicio</a>
+        <a href="organizador.html">Organizador de tareas</a>
+        <button class="login-button">Iniciar sesión</button>
+</nav>
+
+    </header>
+
+    <!-- HERO -->
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Bienvenido a TaskEase!</h1>
+        <p>Aquí podrás encontrar la solución ideal para organizar y gestionar tus tareas. Ideal para estudiantes escolares y universitarios.</p>
+        <a href="organizador.html" class="cta-button">Ir a organizar</a>
+    </div>
+    
+</section>
+<section>
+    <img src="images/diagrama.jpg" alt="Hero" class="hero-illustration">
+</section>
+
+
+
+    <!-- HERRAMIENTAS -->
+    <section class="tools">
+        <h2>Herramientas</h2>
+        <div class="tool-cards">
+            <div class="tool-card">
+                <img src="images/ChatGPT Image 12 jun 2025, 10_11_04.png" alt="Calendario">
+                <h3>Calendario</h3>
+                <p>Organiza tus tareas en un calendario de manera más ordenada</p>
+            </div>
+            <div class="tool-card">
+                <img src="images/ChatGPT Image 12 jun 2025, 10_11_13.png" alt="Prioriza">
+                <h3>Prioriza</h3>
+                <p>Prioriza tus tareas según tus necesidades</p>
+            </div>
+            <div class="tool-card">
+                <img src="images/ChatGPT Image 12 jun 2025, 10_11_16.png" alt="Marcado de completado">
+                <h3>Marcado de completado</h3>
+                <p>Lleva un orden marcando las tareas realizadas y cuales aún tienes pendientes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>¿Ya la estás utilizando?</h2>
+        <div class="cta-content">
+            <div class="cta-text">
+                <h3>No esperes más!</h3>
+                <p>Sabemos que el estrés y la organización es un desafío común en muchos estudiantes. Por ello hemos creado esta página para encontrar una solución firme a esto y que seas capaz de organizar tus tareas de forma independiente y bien estructurada.</p>
+                <div class="cta-buttons">
+                    <button class="black-button">Iniciar sesión</button>
+                    <button class="gray-button">Crear cuenta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios">
+        <h2>Qué dicen nuestros usuarios?</h2>
+        <div class="testimonios-cards">
+            <div class="testimonio-card">
+                <p>“A terrific piece of praise”</p>
+                <div class="avatar">
+                    <div class="avatar-img" style="background-image: url(images/image.png);"></div>
+                    <div>
+                        <div class="name">Nombre</div>
+                        <div class="description">Cargo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonio-card">
+                <p>“A fantastic bit of feedback”</p>
+                <div class="avatar">
+                    <div class="avatar-img" style="background-image: url(images/image.png);"></div>
+                    <div>
+                        <div class="name">Nombre</div>
+                        <div class="description">Cargo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonio-card">
+                <p>“A genuinely glowing review”</p>
+                <div class="avatar">
+                    <div class="avatar-img" style="background-image: url(images/frank-ching-L1hlPG8.jpg);"></div>
+                    <div>
+                        <div class="name">Nombre</div>
+                        <div class="description">Cargo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <div class="comentarios-container">
+    <h1>Déjanos tu opinión</h1>
+
+    <form id="opinionForm" onsubmit="agregarOpinion(event)">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <textarea id="comentario" placeholder="Escribe tu opinión aquí" rows="5" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <div id="listaOpiniones"></div>
+  </div>
+
+
+<script>
+  let opiniones = JSON.parse(localStorage.getItem('opinionesTaskEase')) || [];
+
+  function agregarOpinion(e) {
+    e.preventDefault();
+    const nombre = document.getElementById("nombre").value;
+    const comentario = document.getElementById("comentario").value;
+
+    opiniones.push({ nombre, comentario });
+    localStorage.setItem('opinionesTaskEase', JSON.stringify(opiniones));
+    document.getElementById("opinionForm").reset();
+    mostrarOpiniones();
+  }
+
+  function mostrarOpiniones() {
+    const contenedor = document.getElementById("listaOpiniones");
+    contenedor.innerHTML = "<h3>Opiniones:</h3>";
+
+    if (opiniones.length === 0) {
+      contenedor.innerHTML += "<p>No hay opiniones aún.</p>";
+      return;
+    }
+
+    opiniones.forEach((op, index) => {
+      const div = document.createElement("div");
+      div.className = "opinion";
+      div.innerHTML = `
+        <strong>${op.nombre}</strong>
+        <p>${op.comentario}</p>
+        <button onclick="eliminarOpinion(${index})">🗑️ Eliminar</button>
+      `;
+      contenedor.appendChild(div);
+    });
+  }
+
+  function eliminarOpinion(index) {
+    if (confirm("¿Estás seguro de eliminar esta opinión?")) {
+      opiniones.splice(index, 1);
+      localStorage.setItem('opinionesTaskEase', JSON.stringify(opiniones));
+      mostrarOpiniones();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", mostrarOpiniones);
+</script>
+    
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 TaskEase - Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>

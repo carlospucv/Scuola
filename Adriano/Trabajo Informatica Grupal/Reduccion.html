@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Reducción</h1>
+        <p>Consiste en simplificar y resumir información para facilitar su comprensión y memorización.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>   
+        </ul>
+    </nav>
+
+<section>
+    <div style="max-width: 1000px; margin: 40px auto; text-align: center;">
+        <h2>Reducción de Texto</h2>
+
+        <!-- Texto Original -->
+        <div style="margin-bottom: 40px; text-align: center;">
+            <label for="original" style="display: block; font-weight: bold; margin-bottom: 10px;">Texto Original</label>
+            <textarea id="original" rows="6" style="width: 100%; padding: 10px; resize: vertical;"></textarea>
+        </div>
+
+        <!-- Resumen Medio y Corto en paralelo -->
+        <div style="display: flex; justify-content: space-between; gap: 40px; margin-bottom: 40px;">
+            <!-- Resumen Medio -->
+            <div style="flex: 1; text-align: center;">
+                <label for="resumen1" style="display: block; font-weight: bold; margin-bottom: 10px;">Resumen Medio</label>
+                <textarea id="resumen1" rows="8" style="width: 100%; padding: 10px; resize: vertical;"></textarea>
+            </div>
+
+            <!-- Resumen Corto -->
+            <div style="flex: 1; text-align: center;">
+                <label for="resumen2" style="display: block; font-weight: bold; margin-bottom: 10px;">Resumen Corto</label>
+                <textarea id="resumen2" rows="8" style="width: 100%; padding: 10px; resize: vertical;"></textarea>
+            </div>
+        </div>
+
+        <!-- Frase Esencial -->
+        <div style="text-align: center;">
+            <label for="frase" style="display: block; font-weight: bold; margin-bottom: 10px;">Frase Esencial</label>
+            <textarea id="frase" rows="3" style="width: 100%; padding: 10px; resize: vertical;"></textarea>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+     <button onclick="guardarDatos()">Guardar</button>
+    </div>
+</section>
+
+
+
+    <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+       <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+    <script>
+    // Cargar datos si existen
+    window.onload = function () {
+        if (localStorage.getItem("textoOriginal")) {
+            document.getElementById("original").value = localStorage.getItem("textoOriginal");
+        }
+        if (localStorage.getItem("resumenMedio")) {
+            document.getElementById("resumen1").value = localStorage.getItem("resumenMedio");
+        }
+        if (localStorage.getItem("resumenCorto")) {
+            document.getElementById("resumen2").value = localStorage.getItem("resumenCorto");
+        }
+        if (localStorage.getItem("fraseEsencial")) {
+            document.getElementById("frase").value = localStorage.getItem("fraseEsencial");
+        }
+    };
+
+    // Función para guardar datos
+    function guardarDatos() {
+        localStorage.setItem("textoOriginal", document.getElementById("original").value);
+        localStorage.setItem("resumenMedio", document.getElementById("resumen1").value);
+        localStorage.setItem("resumenCorto", document.getElementById("resumen2").value);
+        localStorage.setItem("fraseEsencial", document.getElementById("frase").value);
+        alert("¡Datos guardados!");
+    }
+</script>
+
+</body>
+</html>

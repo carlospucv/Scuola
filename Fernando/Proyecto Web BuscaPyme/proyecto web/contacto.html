@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BuscaPyme</title>
+  <link rel="stylesheet" href="css\styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">BuscaPymes</a>
+    <nav>
+      <a href="explorar.html">Explorar</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="contacto">
+    <h2>Contáctanos</h2>
+    <p>¿Tienes dudas, comentarios o quieres que tu pyme aparezca en nuestra plataforma? ¡Escríbenos!</p>
+
+    <div id="confirmacion" class="mensaje-exito">
+      ✅ Tu mensaje ha sido enviado. ¡Gracias por contactarnos!
+    </div>
+
+    <form id="form-contacto" action="#" method="post">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required />
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" required />
+
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+
+<div id="confirmacion" style="display: none;">✅ Tu mensaje ha sido enviado. ¡Gracias por contactarnos!</div>
+
+<script src="javascript\script.js"></script>
+</body>
+</html>

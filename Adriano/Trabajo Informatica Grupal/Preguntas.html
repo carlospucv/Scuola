@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Preguntas</h1>
+        <p>Preguntas tipo ¿Qué es?, ¿Para qué sirve? o ¿Cuál es su origen?</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>   
+        </ul>
+    </nav>
+
+   <section>
+      
+    <textarea id="textoBase" placeholder="Escribe aquí tu texto para estudiar..."></textarea>
+
+<button id="btnPreguntar">Preguntar</button>
+
+<div id="contenedorPreguntas"></div>
+
+<script>
+  const preguntas = [
+    "¿Qué significa?",
+    "¿Para qué se utiliza?",
+    "¿Cuál es su función?",
+    "¿En qué consiste?",
+    "¿Cuál es su origen?",
+    "¿Quién lo inventó o descubrió?",
+    "¿Qué culturas lo utilizaban?",
+    "¿Qué lo hace posible?",
+    "¿Qué aplicaciones prácticas tiene?",
+    "¿Dónde se aplica?",
+    "¿En qué situaciones es útil?",
+    "¿Qué impacto tiene en la vida diaria?",
+    "¿Qué dificultades presenta su comprensión?"
+  ];
+
+  const btn = document.getElementById('btnPreguntar');
+  const contenedor = document.getElementById('contenedorPreguntas');
+  const textoBase = document.getElementById('textoBase');
+
+  btn.addEventListener('click', () => {
+    // Limpiar preguntas anteriores
+    contenedor.innerHTML = '';
+
+    // Crear y agregar el título "Preguntas sobre:"
+    const titulo = document.createElement('h2');
+    titulo.textContent = `Preguntas sobre: "${textoBase.value.trim() || 'el tema ingresado'}"`;
+    titulo.style.textAlign = 'center';
+    titulo.style.width = '100%';
+    contenedor.appendChild(titulo);
+
+    // Elegir 3 preguntas al azar sin repetir
+    const preguntasElegidas = [];
+    while (preguntasElegidas.length < 3 && preguntasElegidas.length < preguntas.length) {
+      const idx = Math.floor(Math.random() * preguntas.length);
+      if (!preguntasElegidas.includes(preguntas[idx])) {
+        preguntasElegidas.push(preguntas[idx]);
+      }
+    }
+
+    // Crear los cuadros con preguntas y textarea para respuestas
+    preguntasElegidas.forEach(pregunta => {
+      const caja = document.createElement('div');
+      caja.className = 'pregunta-box';
+
+      const textoPregunta = document.createElement('div');
+      textoPregunta.className = 'pregunta-texto';
+      textoPregunta.textContent = pregunta;
+
+      const respuesta = document.createElement('textarea');
+      respuesta.className = 'respuesta';
+      respuesta.placeholder = 'Escribe tu respuesta aquí...';
+
+      caja.appendChild(textoPregunta);
+      caja.appendChild(respuesta);
+
+      contenedor.appendChild(caja);
+    });
+  });
+</script>
+
+
+   </section>
+
+
+    <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+        <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+</body>
+</html>

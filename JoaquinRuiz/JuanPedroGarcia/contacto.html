@@ -1,0 +1,185 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto - Los Tres Perfectos</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #D9E8FF 0%, #F9F1FF 100%);
+      margin: 0;
+      padding: 0;
+      color: #3A3A55;
+    }
+
+    .banner {
+      background-color: #8257E5;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: rgb(255, 255, 255);
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(130, 87, 229, 0.5);
+      padding: 0 20px;
+    }
+
+    .banner img {
+      height: 80px;
+      margin-bottom: 10px;
+      filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3));
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      user-select: none;
+    }
+
+    .contact-section {
+      max-width: 600px;
+      margin: 40px auto 60px auto;
+      background-color: #f370df;
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(130, 87, 229, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #8257E5;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 2rem;
+      user-select: none;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #5D4C86;
+    }
+
+    input, textarea {
+      padding: 12px 15px;
+      border: 2px solid #95518c;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #8257E5;
+      outline: none;
+      box-shadow: 0 0 10px rgba(130, 87, 229, 0.4);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      margin-top: 28px;
+      padding: 14px;
+      background-color: #8257E5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #6B45CC;
+      box-shadow: 0 8px 20px rgba(107, 69, 204, 0.6);
+    }
+
+    .mensaje-bienvenida {
+      display: none;
+      margin-top: 25px;
+      text-align: center;
+      color: #2E7D32;
+      font-size: 18px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      .contact-section {
+        margin: 20px 15px 50px;
+        padding: 30px 25px;
+      }
+
+      .banner h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <img src="https://cdn-icons-png.flaticon.com/512/929/929493.png" alt="Logo Los Tres Perfectos" />
+    <h1>Los Tres Perfectos</h1>
+  </div>
+
+  <div class="contact-section">
+    <h2>Formulario de contacto</h2>
+
+    <form id="contactForm">
+      <label for="name">Nombre completo:</label>
+      <input type="text" id="name" name="nombre" required />
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="correo" required />
+
+      <label for="subject">Asunto:</label>
+      <input type="text" id="subject" name="asunto" required />
+
+      <label for="message">Mensaje:</label>
+      <textarea id="message" name="mensaje" required></textarea>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+
+    <div class="mensaje-bienvenida" id="mensajeBienvenida">
+      ¡Gracias por contactarnos! Te responderemos pronto.
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const mensaje = document.getElementById('mensajeBienvenida');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Aquí iría la lógica para enviar el formulario, por ejemplo con fetch/AJAX
+
+    // Simulación de envío correcto:
+    form.reset();
+    mensaje.style.display = 'block';
+
+    setTimeout(() => {
+      mensaje.style.display = 'none';
+    }, 6000);
+  });
+</script>
+
+</body>
+</html>

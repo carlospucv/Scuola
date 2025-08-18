@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ruleta de Repaso</h1>
+        <p>Escribe los temas y presiona "Agregar". Luego gira la ruleta y repasa lo que salga por 10 minutos.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>   
+        </ul>
+    </nav>
+
+   <section>
+
+    <input type="text" id="temasInput" placeholder="Escribe un tema" style="padding: 10px; width: 70%; margin-bottom: 10px;"><br>
+  <button id="agregarBtn">Agregar</button>
+  <button id="girarBtn">Girar</button>
+
+  <div style="position: relative; width: 300px; height: 300px; margin: 40px auto;">
+    <div id="puntero" style="
+      width: 0;
+      height: 0;
+      border-left: 0px solid transparent;
+      border-right: 0px solid transparent;
+      border-bottom: 0px solid rgb(255, 0, 0);
+      position: absolute;
+      top: 130px;
+      left: calc(50% - -160px);
+      z-index: 10;"></div>
+
+    <canvas id="canvasRuleta" width="300" height="300" style="border-radius: 50%; border: 8px solid #ccc;"></canvas>
+  </div>
+
+  <div id="resultado" style="font-weight: bold; font-size: 18px; margin-top: 20px;"></div>
+</section>
+
+<script>
+  const temas = [];
+  const canvas = document.getElementById('canvasRuleta');
+  const ctx = canvas.getContext('2d');
+  const radius = canvas.width / 2;
+  const centerX = radius;
+  const centerY = radius;
+  let anguloActual = 0;
+  let animando = false;
+
+  document.getElementById('agregarBtn').onclick = () => {
+    const input = document.getElementById('temasInput');
+    const texto = input.value.trim();
+    if (texto !== '') {
+      temas.push(texto);
+      input.value = '';
+      dibujarRuleta();
+    }
+  };
+
+  function dibujarRuleta() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const total = temas.length;
+    if (total === 0) return;
+
+    const angulo = 2 * Math.PI / total;
+
+    temas.forEach((tema, i) => {
+      // sector
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.fillStyle = `hsl(${i * 360 / total}, 70%, 70%)`;
+      ctx.arc(centerX, centerY, radius, i * angulo, (i + 1) * angulo);
+      ctx.fill();
+      ctx.closePath();
+
+      // texto
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      ctx.rotate(i * angulo + angulo / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#000";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText(tema, radius - 10, 5);
+      ctx.restore();
+    });
+  }
+
+  document.getElementById('girarBtn').onclick = () => {
+    if (temas.length === 0 || animando) return alert("Agrega temas primero.");
+    animando = true;
+
+    const total = temas.length;
+    const sectorAngle = 360 / total;
+    const elegido = Math.floor(Math.random() * total);
+    const gradosFinal = 360 * 5 + (360 - elegido * sectorAngle - sectorAngle / 2);
+
+    let rotacion = 0;
+    const duracion = 4000;
+    const inicio = performance.now();
+
+    function animar(timestamp) {
+      const progreso = Math.min((timestamp - inicio) / duracion, 1);
+      rotacion = gradosFinal * easeOutCubic(progreso);
+      canvas.style.transform = `rotate(${rotacion}deg)`;
+
+      if (progreso < 1) {
+        requestAnimationFrame(animar);
+      } else {
+        mostrarResultado(elegido);
+        animando = false;
+      }
+    }
+
+    requestAnimationFrame(animar);
+  };
+
+  function easeOutCubic(t) {
+    return (--t) * t * t + 1;
+  }
+
+  function mostrarResultado(i) {
+    const tema = temas[i];
+    document.getElementById('resultado').innerHTML =
+      `Tema elegido: <strong>${tema}</strong><br> Estúdialo por <strong>10 minutos</strong>`;
+  }
+</script>
+
+
+    <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+        <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+</body>
+</html>

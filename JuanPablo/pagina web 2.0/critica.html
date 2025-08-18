@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tu opinión sobre TinderScuola</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f8f8f8;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #mensaje-final {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: green;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>¿Te gustó TinderScuola?</h1>
+  <textarea id="opinion" placeholder="Deja aquí tu opinión..."></textarea>
+  <button onclick="enviarCritica()">Enviar</button>
+  <p id="mensaje-final">¡Gracias por utilizar nuestra página! Hasta la próxima. 💖</p>
+
+  <footer>
+    &copy; 2025 TinderScuola. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    function enviarCritica() {
+      const opinion = document.getElementById("opinion").value.trim();
+      if (opinion === "") {
+        alert("Por favor escribe algo antes de enviar.");
+        return;
+      }
+      document.getElementById("opinion").style.display = "none";
+      document.querySelector("button").style.display = "none";
+      document.getElementById("mensaje-final").style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<section id="comprar"> 
+  <h2>Compra tu Pantallómetro</h2>
+
+  <div class="compra-container">
+
+    <div class="compra-imagen">
+      <img src="https://mail.google.com/mail/u/0/?ui=2&ik=7e61ff5318&attid=0.1&permmsgid=msg-a:r-8356526546658808405&th=197648e77335810a&view=fimg&disp=thd&attbid=ANGjdJ9zKB2cZK0xjFK1HKtxgdM9e22GY-CrBBG-aWONWOBZJgoCm2Kd34t-p4jwkPjdZeKC2V1-s3-Um9EZPSbz7AhrlmxHS_3fwJIQlFKq6L-XMqn5ej9ZLex-SE8&ats=2524608000000&sz=w1920-h877" alt="Pantallómetro - lentes protectores">
+    </div>
+
+    <div class="compra-detalles">
+      <h3>Pantallómetro - Lentes Protectores</h3>
+      <p>Protege tus ojos de la luz azul con estilo y comodidad. Ideal para quienes pasan muchas horas frente a la pantalla.</p>
+      <p class="precio"><strong>$299.990 CLP</strong></p>
+
+      <form action="#" method="post" class="form-compra">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="direccion">Dirección de envío:</label>
+        <textarea id="direccion" name="direccion" rows="3" required></textarea>
+
+        <button type="submit">Comprar ahora</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 - Blog creado por Juan Pedro García Kohlmeyer. Todos los derechos reservados.</p>
+  <p>Contacto: <a href="contacto.html">Formulario de contacto</a></p>
+</footer>
+
+<style>
+  /* Fondo general para la página */
+  body {
+    background: linear-gradient(135deg, #efb1dd 0%, #a935b1 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #4A3F55;
+  }
+
+  /* Sección compra */
+  #comprar {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #2ea5ad;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(106, 78, 119, 0.3);
+    border: 3px solid #B78BA7;
+    text-align: center;
+  }
+
+  #comprar h2 {
+    color: #6A4E77;
+    font-size: 2.8rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(167, 121, 172, 0.5);
+  }
+
+  .compra-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .compra-imagen {
+    flex: 1 1 320px;
+    max-width: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2.5px solid #CFA5D0;
+    box-shadow: 0 12px 30px rgba(169, 111, 169, 0.3);
+  }
+
+  .compra-imagen img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .compra-imagen img:hover {
+    transform: scale(1.05);
+  }
+
+  .compra-detalles {
+    flex: 1 1 320px;
+    background-color: #FFF0F5;
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(169, 111, 169, 0.2);
+    text-align: left;
+    border: 2px solid #D7B9DA;
+  }
+
+  .compra-detalles h3 {
+    color: #6A4E77;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 1.8rem;
+  }
+
+  .compra-detalles p {
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .precio {
+    font-size: 1.7rem;
+    color: #FF6B6B;
+    font-weight: 800;
+    margin-bottom: 35px;
+    text-shadow: 0 1px 2px rgba(255, 107, 107, 0.7);
+  }
+
+  form.form-compra label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #5A4166;
+  }
+
+  form.form-compra input,
+  form.form-compra textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 22px;
+    border: 2px solid #CFA5D0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+  }
+
+  form.form-compra input:focus,
+  form.form-compra textarea:focus {
+    border-color: #6A4E77;
+    outline: none;
+    box-shadow: 0 0 8px rgba(106, 78, 119, 0.5);
+  }
+
+  form.form-compra button {
+    background-color: #FF6B6B;
+    color: white;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.5);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+  }
+
+  form.form-compra button:hover {
+    background-color: #E55A5A;
+    box-shadow: 0 8px 25px rgba(229, 90, 90, 0.7);
+  }
+
+  /* Footer */
+  footer {
+    background-color: #6FCF97;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 60px;
+    letter-spacing: 0.03em;
+    box-shadow: 0 -4px 20px rgba(111, 207, 151, 0.5);
+  }
+
+  footer a {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+  }
+
+  footer a:hover {
+    color: #D2FFE9;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .compra-container {
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .compra-detalles {
+      text-align: center;
+    }
+  }
+</style>

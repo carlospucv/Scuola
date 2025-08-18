@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GAMES</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+
+ <nav class="w3-sidebar w3-bar-block w3-black w3-animate-left w3-card" id="mySidebar">
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('principalSub')">
+      <a href="Main page.html" class="w3-button">PRINCIPAL</a>
+      <span>⯆</span>
+    </div>
+    <div id="principalSub" class="dropdown-content">
+      <a href="#about" class="w3-bar-item w3-button">¿Qué es este blog?</a>
+      <a href="#photos" class="w3-bar-item w3-button">Galería</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('smashSub')">
+    <a href="Smash.html" class="w3-button">SUPER SMASH BROS</a>
+    <span>⯆</span> 
+    </div>
+    <div id="smashSub" class="dropdown-content">
+      <a href="#update" class="w3-bar-item w3-button">Update 1.2</a>
+      <a href="#videos" class="w3-bar-item w3-button">Gameplay Videos</a>
+      <a href="#poll" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('daylightSub')">
+      <a href="Dead.html" class="w3-button">DEAD BY DAYLIGHT</a>
+      <span>⯆</span> 
+    </div>
+    <div id="daylightSub" class="dropdown-content">
+      <a href="#as" class="w3-bar-item w3-button">¿Qué es?</a>      
+      <a href="#ad" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#quizForms" class="w3-bar-item w3-button">Quiz</a>
+
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('zeldaSub')">
+      <a href="Zelda.html" class="w3-button">ZELDA</a>
+      <span>⯆</span> 
+    </div>
+    <div id="zeldaSub" class="dropdown-content">
+      <a href="#articulos" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#video" class="w3-bar-item w3-button">Videos</a>
+      <a href="#quizForm" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('contactSub')">
+    <a href="Contacto.html" class="w3-button">CONTACTO</a>
+     </div>
+
+    <img src="IMG/sonic-exe-freaky.gif" alt="Titulo" class="w3-image" width="992" height="1108">
+  </nav>
+
+  <div onclick="w3_close()" style="cursor:pointer;display:none" id="myOverlay"></div>
+
+   <div class="w3-bar w3-top w3-black w3-large" style="z-index:4">
+    <button class="w3-bar-item w3-button w3-hover-none w3-hover-text-light-grey" onclick="w3_toggle()">&#9776;</button>
+  </div>
+
+<header class="w3-container w3-padding-32 w3-center w3-black" id="home" style="padding-top: 80px;"><br>
+  <img src="IMG/arcade.png" alt="arcade" style="width: 100%; height: auto;">
+  <img src="IMG/superlegendofdaylight.png" alt="Titulo" class="w3-image" width="972" height="1098">
+  <h2 style="font-family: 'Press Start 2P';">Un blog sobre tres juegos</h2><br><br>
+    <img src="IMG/Gifs.gif" alt="Image 1" style="height: 320px; object-fit: contain; justify-content: center;">
+</header>
+
+<div class="w3-content w3-justify w3-text-grey w3-padding-64" id="about">
+  <h2 class="w3-text-light-grey">¿Que es este blog?</h2>
+  <hr style="width:200px" class="w3-opacity">
+  <p>Este es un blog en el que buscamos compartir informaciòn acerca tres juegos que nos interesan, estos juegos son: Super Smash Bros, Dead by daylight y The legend of Zelda,
+  por esto nuestro blog se titula "Super Legend of Daylight", lo cual mezcla los titulos de todos nuestros juegos favoritos. <br><br>
+  Acompañanos a conocer màs sobre estos juegos, completando quizzes y leyendo articulos que hemos preparado para cada uno de los juegos en páginas dedicadas esclusivamente a ellos.</p>
+</div>
+
+<div class="w3-padding-64 w3-content" id="photos">
+  <h2 class="w3-text-light-grey">Galería</h2>
+  <hr style="width:200px" class="w3-opacity">
+  <div class="w3-row-padding" style="margin:0 -16px">
+    
+    <div class="w3-half">
+      <img src="IMG/day.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+      <img src="IMG/super.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+
+      <div class="oculto" style="display:none;">
+        <img src="IMG/Tokt.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+        <img src="IMG/botw.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+        <img src="IMG/bros.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+
+      </div>
+    </div>
+
+    <div class="w3-half">
+      <img src="IMG/Ocarina.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+      <img src="IMG/majora.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+      <img src="IMG/D.JPG" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+
+      <div class="oculto" style="display:none;">
+        <img src="IMG/smash.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+        <img src="IMG/by.jpg" style="width:100%" onclick="onClick(this)" class="w3-hover-opacity">
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón debajo de todas las imágenes -->
+  <div style="text-align:center; margin-top: 30px;">
+    <button id="toggleButton" onclick="verMas()" class="w3-button w3-light-grey" style="border-radius: 0;">Ver más ⯆</button>
+  </div>
+</div>
+
+
+ <footer>
+    <p>&copy; 2025 Leviatan Studios LLC</p>
+  </footer>
+
+<script src="Java script/Script.js"></script>
+
+</body>
+</html>
+

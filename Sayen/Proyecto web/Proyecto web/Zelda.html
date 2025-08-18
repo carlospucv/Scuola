@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Zelda but Legend</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="Style/style.css">
+</head>
+<body style="
+  background-image: url(IMG/backsss.png);
+  background-repeat: repeat;
+  background-size: auto;
+  image-rendering: pixelated;
+">
+
+  <!-- Sidebar -->
+  <nav class="w3-sidebar w3-bar-block w3-black w3-animate-left w3-card" id="mySidebar">
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('principalSub')">
+      <a href="Main page.html" class="w3-button">PRINCIPAL</a>
+      <span>⯆</span>
+    </div>
+    <div id="principalSub" class="dropdown-content">
+      <a href="#about" class="w3-bar-item w3-button">¿Qué es este blog?</a>
+      <a href="#photos" class="w3-bar-item w3-button">Galería</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('smashSub')">
+      <a href="Smash.html" class="w3-button">SUPER SMASH BROS</a>
+      <span>⯆</span> 
+    </div>
+    <div id="smashSub" class="dropdown-content">
+      <a href="#update" class="w3-bar-item w3-button">Update 1.2</a>
+      <a href="#videos" class="w3-bar-item w3-button">Gameplay Videos</a>
+      <a href="#poll" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('daylightSub')">
+      <a href="Dead.html" class="w3-button">DEAD BY DAYLIGHT</a>
+      <span>⯆</span> 
+    </div>
+    <div id="daylightSub" class="dropdown-content">
+      <a href="#as" class="w3-bar-item w3-button">¿Qué es?</a>      
+      <a href="#ad" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#quizForms" class="w3-bar-item w3-button">Quiz</a>
+
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('zeldaSub')">
+      <a href="Zelda.html" class="w3-button">ZELDA</a>
+      <span>⯆</span> 
+    </div>
+    <div id="zeldaSub" class="dropdown-content">
+      <a href="#articulos" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#video" class="w3-bar-item w3-button">Videos</a>
+      <a href="#quizForm" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('contactSub')">
+      <a href="Contacto.html" class="w3-button">CONTACTO</a>
+    </div>
+    <img src="IMG/sonic-exe-freaky.gif" alt="Titulo" class="w3-image" width="992" height="1108">
+  </nav>
+
+  <!-- Top Bar -->
+  <div class="w3-bar w3-top w3-black w3-large" style="z-index:4">
+    <button class="w3-bar-item w3-button w3-hover-none w3-hover-text-light-grey" onclick="w3_toggle()">&#9776;</button>
+  </div>
+
+  <header style="margin-top: 30px;">
+    <img src="IMG/superlegendofdaylight-alt.png" style="width:1280px;height:auto;">
+  </header>
+
+  <div style="
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    margin: 40px auto;
+    border-radius: 15px;
+    max-width: 1400px;
+    color: white;
+  ">
+
+    <div style="text-align: center;">
+      <img src="IMG/logo.png" alt="Contact Graphic" style="max-width: 500px; height: auto;">
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px;">
+      <!-- Blog -->
+      <div style="flex: 2; min-width: 300px;" id="articulos">
+        <article class="w3-card-4 w3-margin w3-black w3-padding-large">
+          <img src="IMG/Articulo.jpg" alt="Articulo" style="width:100%">
+          <div class="w3-container">
+            <h2><b>Trifuerza</b></h2>
+            <h5>En este articulo hablaremos de la trifuerza, <span class="w3-opacity">Junio 21, 2025</span></h5>
+            <div class="w3-justify">
+              <p>
+                La trifuerza es un símbolo que aparece por primera vez en el escudo de Link en<span id="dots">...</span>
+                <span id="more" style="display: none;"> "A Link to the Past", esta es una reliquia sagrada creada por las divinidades: Duba, diosa del poder, Nayru,
+                    Diosa de la sabidria y Farore, Diosa del Valor.<br><br> El vínculo sagrado de la unión de estas Diosas será el que creará el reino de Hyrule. <br><br>Luego de la creación de este reino, 
+                las Diosas ascendieron dejando la trifuerza en un mundo paralelo a Hyrule, el "Reino Sagrado" y esta ha sido la causa de muchos conflictos entre mortales que 
+                buscaban obtener el "poder dorado".<br><br> Cada parte de la trifuerza confiere un poder diferente, al pincipio está dividida en tres: Poder, Sabiduría y Valor, valores pertenecientes a
+                Ganondorf, el antagonista, Zelda, la princesa y Link,el héroe respectivamente.<br><br>
+                La función primordial de la trifuerza, es cumplir cualquier deseo a un mortal común, pero también se dice que es un espejo del alma y dependiendo de quien la toque, 
+                Hyrule llegará a una edad dorada o caerá en desgracia. <br><br>
+                Para completar la trifuerza es necesario el equilibrio entre las tres fuerzas, si la persona que la toca no posee este equilibrio, la trifuerza se dividirá, y la persona quedará con el fragmento más deseado o que
+                lo defina y las otras partes serán entragadas por las Diosas a portadores que cumplan los valores de los triangulos. </span> </p>
+              <p class="w3-left">
+                <button class="w3-button w3-white w3-border" onclick="toggleReadMore()" id="readMoreBtn">Leer más >></button>
+              </p>
+              <p class="w3-right">
+                <button class="w3-button w3-black" onclick="myFunction('demo1')"><b>Comentarios</b> <span class="w3-tag w3-white">1</span></button>
+              </p>
+              <p class="w3-clear"></p>
+              <div class="w3-row w3-margin-bottom" id="demo1" style="display:none">
+                <hr>
+                <div class="w3-col l2 m3">
+                  <img src="IMG/Spamton.webp" style="width:90px;" alt="User Avatar">
+                </div>
+                <div class="w3-col l10 m9">
+                  <h4>Spamton G. Spamton <span class="w3-opacity w3-medium">Marzo 20, 2025</span></h4>
+                  <p>LOOK AT [[inventorium]] FOR [[Tips And Little Tricks!]] TO GUIDE YOU!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Author Message -->
+      <div style="flex: 1; min-width: 300px;">
+        <div class="w3-card w3-margin w3-margin-top">
+          <img src="IMG/Twilight.png" style="width:100%">
+          <div class="w3-container w3-black">
+            <h4><b>Su inspiración</b></h4>
+           <p> El juego 'The Legend of Zelda' fue creado por exploraciones que realizó <span id="dots2">...</span> <span id="more2" style="display: none;">Mayamoto Shigeru en su infancia, exploraciónes que realizo en bosques con lagos aislados, 
+                pueblos rurales y cuevas. <br><br> Miyamoto ha dicho que Zelda es un intento de dar vida a un "jardín en miniatura" para los jugadores, donde ellos tengan la libertad
+                de explorar y tener aventuras a travès del personaje Link, quien es un personaje ideado para adaptarse a la edad de los jugadores, es decir que crecería con el tiempo. </span> </p>
+                 <p class="w3-left">
+                  <button class="w3-button w3-white w3-border" onclick="toggleReadMore2()" id="readMoreBtn2">Leer más >></button>
+              </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; justify-content: center;" id="video">
+      <div style="flex: 1; min-width: 300px; max-width: 600px;">
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/nlKe6L2Q4_U" title="Su historia" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <div style="flex: 1; min-width: 300px; max-width: 600px;">
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/xbK3p4jxJ1o" title="Orden de juego" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <form id="quizForm" onsubmit="checkQuiz(event)" style="color: white;">
+  <p>1. ¿Quiénes crearon The Legend of Zelda?</p>
+  <input type="radio" name="q1" value="a"> Stan Lee y Steve Ditko<br>
+  <input type="radio" name="q1" value="b"> Toby Fox y Temmie Chang<br>
+  <input type="radio" name="q1" value="c"> Shigeru Miyamoto y Takashi Tezuka<br>
+
+  <p>2. ¿Quién es el protagonista?</p>
+  <input type="radio" name="q2" value="a"> Zelda<br>
+  <input type="radio" name="q2" value="b"> Link<br>
+  <input type="radio" name="q2" value="c"> Spamton G. Spamton<br>
+
+  <p>3. ¿Cuantos juegos principales tiene Zelda en 2025?</p>
+  <input type="radio" name="q3" value="a"> 35<br>
+  <input type="radio" name="q3" value="b"> 21<br>
+  <input type="radio" name="q3" value="c"> 948<br>
+
+  <br>
+  <button type="submit" class="w3-button w3-white w3-border" id="sendButton">
+  <i class="fa fa-paper-plane"></i> ENVIAR
+</button>
+</form>
+<p id="quizMessage" style="margin-top: 20px; font-weight: bold;"></p>
+  </div>
+
+  <footer> <p>&copy; 2025 Leviatan Studios LLC</p> </footer>
+
+  <script src="Java script/Script.js">  </script>
+
+</body>
+</html>

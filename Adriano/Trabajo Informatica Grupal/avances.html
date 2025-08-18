@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Bienvenidos a mi blog</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Metodos de Estudios</h1>
+        <p>Pomodoro, reduccion, listas y más.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="listado.html">Volver</a></li>   
+        </ul>
+    </nav>
+<body>
+
+    <section>
+        <h2>Temas Completados</h2>
+        <ul id="completados"></ul>
+    </section>
+
+    <section>
+        <h2>Temas Pendientes y por Reforzar</h2>
+        <ul id="pendientes"></ul>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const datosGuardados = localStorage.getItem("listaEstudioDatos");
+
+            if (!datosGuardados) return;
+
+            const items = JSON.parse(datosGuardados);
+
+            items.forEach(item => {
+                const li = document.createElement("li");
+
+                const titulo = document.createElement("strong");
+                titulo.textContent = item.texto;
+
+                const ref = document.createElement("div");
+                ref.className = "reforzar";
+                ref.textContent = item.reforzar ? `Reforzar: ${item.reforzar}` : "";
+
+                li.appendChild(titulo);
+                if (item.reforzar) li.appendChild(ref);
+
+                if (item.completado) {
+                    li.classList.add("completado");
+                    document.getElementById("completados").appendChild(li);
+                } else {
+                    li.classList.add("pendiente");
+                    document.getElementById("pendientes").appendChild(li);
+                }
+            });
+        });
+    </script>
+
+ <footer>
+        <p>Pagina creada por Estudiantes de Scuola Italiana</p>
+        <p>Gracias por usar la pagina</a></p>
+    </footer>
+
+</body>
+</html>

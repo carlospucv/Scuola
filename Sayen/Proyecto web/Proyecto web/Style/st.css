@@ -1,0 +1,64 @@
+ body {
+      background-color: rgba(2, 2, 2, 0.95);
+      color: white;
+    }
+
+    .w3-custom-dark {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .w3-card-dark {
+      background-color: rgba(30, 30, 30, 0.9);
+      color: white;
+    }
+
+    .w3-button-dark {
+      background-color: transparent;
+      color: white;
+      border: 1px solid white;
+    }
+
+    .w3-button-dark:hover {
+      background-color: white;
+      color: black;
+    }
+
+    .w3-article-box {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    .w3-hover-dark:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    #mySidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  display: none; 
+  z-index: 3;     
+margin-top: 40px; 
+font-family: "Montserrat", sans-serif
+
+}
+.dropdown-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dropdown-content {
+    display: none;
+    margin-left: 20px;
+  }
+  .dropdown-content a {
+    padding-left: 20px;
+  }
+  .dropdown-toggle:hover {
+    background-color: #333;
+    color: white;
+  }
+

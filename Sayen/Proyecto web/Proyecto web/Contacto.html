@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contactaciones</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- W3.CSS + Fonts + Icons -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <!-- Your Custom Styles -->
+  <link rel="stylesheet" href="Style/style.css">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <nav class="w3-sidebar w3-bar-block w3-black w3-animate-left w3-card" id="mySidebar">
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('principalSub')">
+      <a href="Main page.html" class="w3-button">PRINCIPAL</a>
+      <span>⯆</span>
+    </div>
+    <div id="principalSub" class="dropdown-content">
+      <a href="#about" class="w3-bar-item w3-button">¿Qué es este blog?</a>
+      <a href="#photos" class="w3-bar-item w3-button">Galería</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('smashSub')">
+      <a href="Smash.html" class="w3-button">SUPER SMASH BROS</a>
+      <span>⯆</span> 
+    </div>
+    <div id="smashSub" class="dropdown-content">
+      <a href="#update" class="w3-bar-item w3-button">Update 1.2</a>
+      <a href="#videos" class="w3-bar-item w3-button">Gameplay Videos</a>
+      <a href="#poll" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('daylightSub')">
+      <a href="Dead.html" class="w3-button">DEAD BY DAYLIGHT</a>
+      <span>⯆</span> 
+    </div>
+    <div id="daylightSub" class="dropdown-content">
+      <a href="#as" class="w3-bar-item w3-button">¿Qué es?</a>      
+      <a href="#ad" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#quizForms" class="w3-bar-item w3-button">Quiz</a>
+
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('zeldaSub')">
+      <a href="Zelda.html" class="w3-button">ZELDA</a>
+      <span>⯆</span> 
+    </div>
+    <div id="zeldaSub" class="dropdown-content">
+      <a href="#articulos" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#video" class="w3-bar-item w3-button">Videos</a>
+      <a href="#quizForm" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('contactSub')">
+      <a href="Contacto.html" class="w3-button">CONTACTO</a>
+      
+    </div>
+
+    <img src="IMG/sonic-exe-freaky.gif" alt="Titulo" class="w3-image" style="width: 100%; height: auto;">
+  </nav>
+
+  <div onclick="w3_close()" style="cursor:pointer;display:none" id="myOverlay"></div>
+
+  <div class="w3-bar w3-top w3-black w3-large" style="z-index:4">
+    <button class="w3-bar-item w3-button w3-hover-none w3-hover-text-light-grey" onclick="w3_toggle()">&#9776;</button>
+  </div>
+
+
+  <header class="w3-container w3-padding-32 w3-center w3-black" id="home" style="padding-top: 80px;"><br>
+  <img src="IMG/superlegendofdaylight.png" alt="Titulo" class="w3-image" width="572" height="898">
+  </header>
+  
+  <!-- Contact Section -->
+  <div class="w3-padding-64 w3-content w3-text-grey" id="contact">
+    <h2 class="w3-text-light-grey">Contáctanos</h2>
+    <hr style="width:200px" class="w3-opacity">
+
+    <!-- Flex Container -->
+    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+      
+      <!-- Left Column: Contact Info + Form -->
+      <div style="flex: 1; min-width: 300px;">
+        <div class="w3-section">
+          <p><i class="fa fa-map-marker fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Chile</p>
+          <p><i class="fa fa-phone fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Telefono: Si</p>
+          <p><i class="fa fa-envelope fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Email: Absolutamente</p>
+        </div>
+
+   <p>Envíanos un mensaje:</p>
+<form id="contactForm" onsubmit="handleSend(event, this)">
+  <p><input class="w3-input w3-padding-16" type="text" placeholder="Name" required name="Name"></p>
+  <p><input class="w3-input w3-padding-16" type="text" placeholder="Email" required name="Email"></p>
+  <p><input class="w3-input w3-padding-16" type="text" placeholder="Subject" required name="Subject"></p>
+  <p><input class="w3-input w3-padding-16" type="text" placeholder="Message" required name="Message"></p>
+  <p>
+    <button class="w3-button w3-light-grey w3-padding-large" type="submit" id="sendButton">
+      <i class="fa fa-paper-plane"></i> <span>ENVIAR MENSAJE</span>
+    </button>
+  </p>
+</form>
+      </div>
+      <!-- Right Column: Image -->
+      <div style="flex: 1; display: flex; justify-content: center; align-items: center; min-width: 300px;">
+        <img src="IMG/Weird ass photo.gif" alt="Contact Graphic" style="max-width: 100%; height: auto;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w3-center w3-padding-32">
+    <p>&copy; 2025 Leviatan Studios LLC</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="Java script/Script.js"></script>
+</body>
+</html>

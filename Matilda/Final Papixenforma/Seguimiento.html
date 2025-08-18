@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papix en Forma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Papix en Forma</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="rutinas.html">Rutinas</a></li>
+                <li><a href="alimentacion.html">Alimentación</a></li>
+                <li><a href="seguimiento.html">Seguimiento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="seguimiento">
+        <h2>Seguimiento de Progreso</h2>
+        <form id="seguimientoForm">
+            <label for="peso">Peso actual (kg):</label>
+            <input type="number" id="peso" name="peso" required>
+
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <button type="submit">Guardar Progreso</button>
+        </form>
+        <div id="historialProgreso"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Papix. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

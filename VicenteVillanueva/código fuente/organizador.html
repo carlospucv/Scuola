@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Organizador de Tareas - TaskEase</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+      <div class="logo">TaskEase</div>
+      <nav class="nav-items">
+          <a href="index.html">Inicio</a>
+          <a href="organizador.html">Organizador de tareas</a>
+          <button class="login-button">Iniciar sesión</button>
+      </nav>
+  </header>
+
+  <div class="calendar-container">
+    <h1>Organizador de tareas</h1>
+
+    <!-- CONTROL DE MES Y AÑO -->
+    <div class="calendar-controls">
+      <button onclick="previousMonth()">◀</button>
+      <span id="currentMonthYear"></span>
+      <button onclick="nextMonth()">▶</button>
+    </div>
+
+    <!-- CUADRO DE CALENDARIO -->
+    <div id="calendar" class="calendar"></div>
+
+    <!-- FORMULARIO DE NUEVA TAREA -->
+    <form class="task-form" onsubmit="addTask(event)">
+      <input type="text" id="taskText" placeholder="Nueva tarea..." required>
+      <select id="priority">
+        <option value="low">Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+      <input type="date" id="taskDate" required>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <!-- LISTA DE TAREAS PARA EL DÍA SELECCIONADO -->
+    <div class="task-list" id="taskList"></div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 TaskEase - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="js/calendar.js"></script>
+
+</body>
+</html>

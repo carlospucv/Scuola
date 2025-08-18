@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Legend of Daylight | Super Smash Bros</title>
+
+  <!-- Fonts and CSS -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style/styles.css">
+
+  <!-- Internal style -->
+  <style>
+    body {
+      background-image: url("IMG/Smash Bros Scrollscreen 2.jpg");
+      background-size: auto;
+      animation: animate 35s linear infinite;
+    }
+
+    @keyframes animate {
+      from { background-position: 0 0; }
+      to { background-position: 100% 0; }
+    }
+
+    header {
+      margin-top: 64px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="w3-sidebar w3-bar-block w3-black w3-animate-left w3-card" id="mySidebar">
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('principalSub')">
+      <a href="Main page.html" class="w3-button">PRINCIPAL</a>
+      <span>⯆</span>
+    </div>
+    <div id="principalSub" class="dropdown-content">
+      <a href="#about" class="w3-bar-item w3-button">¿Qué es este blog?</a>
+      <a href="#photos" class="w3-bar-item w3-button">Galería</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('smashSub')">
+    <a href="Smash.html" class="w3-button">SUPER SMASH BROS</a>
+    <span>⯆</span> 
+    </div>
+    <div id="smashSub" class="dropdown-content">
+      <a href="#update" class="w3-bar-item w3-button">Update 1.2</a>
+      <a href="#videos" class="w3-bar-item w3-button">Gameplay Videos</a>
+      <a href="#poll" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('daylightSub')">
+      <a href="Dead.html" class="w3-button">DEAD BY DAYLIGHT</a>
+      <span>⯆</span> 
+    </div>
+    <div id="daylightSub" class="dropdown-content">
+      <a href="#as" class="w3-bar-item w3-button">¿Qué es?</a>      
+      <a href="#ad" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#quizForms" class="w3-bar-item w3-button">Quiz</a>
+
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('zeldaSub')">
+      <a href="Zelda.html" class="w3-button">ZELDA</a>
+      <span>⯆</span> 
+    </div>
+    <div id="zeldaSub" class="dropdown-content">
+      <a href="#articulos" class="w3-bar-item w3-button">Articulos</a>
+      <a href="#video" class="w3-bar-item w3-button">Videos</a>
+      <a href="#quizForm" class="w3-bar-item w3-button">Quiz</a>
+    </div>
+    <div class="w3-bar-item dropdown-toggle" onclick="toggleDropdown('contactSub')">
+      <a href="Contacto.html" class="w3-button">CONTACTO</a>
+    </div>
+  
+
+    <img src="IMG/sonic-exe-freaky.gif" alt="Titulo" class="w3-image" width="992" height="1108">
+  </nav>
+
+  <!-- Overlay -->
+  <div onclick="w3_close()" style="cursor:pointer;display:none" id="myOverlay"></div>
+
+  <!-- Top Bar -->
+   <div class="w3-bar w3-top w3-black w3-large" style="z-index:4">
+    <button class="w3-bar-item w3-button w3-hover-none w3-hover-text-light-grey" onclick="w3_toggle()">&#9776;</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <img src="IMG/superlegendofdaylight-alt.png" style="width:1280px;height:auto; margin-top: 0px;">
+    <p>Super Smash Bros | Escrito por GigaJin3711</p>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="intro">
+      <div class="row">
+        <div class="column">
+          <img src="IMG/nintendo-villains-bad-guys.gif" style="width:580px;height:320px">
+        </div>
+        <div class="column">
+          <img src="IMG/Super_Smash_Bros.webp" style="width:570px;height:250px">
+          <h3>¿Estás listo para sumergirte a un mundo donde el último sobreviviente se queda? ¡Pues Super Smash Bros es el lugar exacto! Este juego de luchas de verdad te sorprenderá al ver a todos tus personajes favoritos peleando como locos, pero también llevan una historia que los hace más que rivales.</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="news"id="update">
+      <article>
+        <h1 style="font-size:60px; padding:0%;">Update 1.2: New Lands Discovered</h1>
+        <p>Players can now explore the mystical Shadow Isles and unlock new gear sets. Available now!</p>
+      </article>
+    </section>
+
+    <section class="videos"id="videos">
+      <h2>Gameplay Videos</h2>
+      <div class="video-grid">
+        <iframe src="https://www.youtube.com/embed/UzUooQpFrYM" title="Gameplay 1" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/WShCN-AYHqA"  title="Gameplay 2" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="poll" id="poll">
+      <h2>¿Cuál es tu juego favorito de Smash?</h2>
+      <form id="pollForm">
+        <label><input type="radio" name="class" value="Ultimate"> Ultimate</label><br>
+        <label><input type="radio" name="class" value="Wii U / 3DS"> Wii U / 3DS</label><br>
+        <label><input type="radio" name="class" value="Brawl"> Brawl</label><br>
+        <label><input type="radio" name="class" value="Melee"> Melee</label><br>
+        <label><input type="radio" name="class" value="64"> 64</label><br>
+        <button type="submit">Vote</button>
+      </form>
+      <div id="pollResult"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Leviatan Studios LLC</p>
+  </footer>
+      <script src="Java script/scripts.js"></script>
+
+</body>
+</html>
